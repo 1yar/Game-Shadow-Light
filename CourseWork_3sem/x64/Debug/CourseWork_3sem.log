@@ -1,0 +1,12 @@
+﻿  Character.cpp
+  CollisionManager.cpp
+  GameManager.cpp
+  Level.cpp
+  LightCharacter.cpp
+C:\Users\yaros\source\repos\CourseWork_3sem\Level.cpp(94,23): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\yaros\source\repos\CourseWork_3sem\Level.cpp(95,25): warning C4267: =: преобразование из "size_t" в "int"; возможна потеря данных
+  ShadowCharacter.cpp
+  Создание кода...
+  CourseWork_3sem.vcxproj -> C:\Users\yaros\source\repos\CourseWork_3sem\x64\Debug\CourseWork_3sem.exe
+  "pwsh.exe" не является внутренней или внешней
+  командой, исполняемой программой или пакетным файлом.
