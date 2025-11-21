@@ -1,7 +1,6 @@
 #include "Level.h"
 #include "CollisionManager.h"
-#include "LightCharacter.h"
-#include "ShadowCharacter.h"
+#include "Character.h"
 #include <iostream>
 
 Level::Level()
@@ -18,12 +17,12 @@ Level::~Level()
     delete collisionManager;
 }
 
-LightCharacter* Level::getLightPlayer() const
+Character* Level::getLightPlayer() const
 {
     return lightPlayer;
 }
 
-ShadowCharacter* Level::getShadowPlayer() const
+Character* Level::getShadowPlayer() const
 {
     return shadowPlayer;
 }
@@ -33,8 +32,8 @@ void Level::spawnPlayers(int lightX, int lightY, int shadowX, int shadowY)
     delete lightPlayer;
     delete shadowPlayer;
 
-    lightPlayer = new LightCharacter(lightX, lightY);
-    shadowPlayer = new ShadowCharacter(shadowX, shadowY);
+    lightPlayer = new Character(Character::Type::LIGHT,lightX, lightY);
+    shadowPlayer = new Character(Character::Type::SHADOW,shadowX, shadowY);
 
     lightPlayer->setGrounded(true);
     shadowPlayer->setGrounded(true);
@@ -52,8 +51,7 @@ void Level::updatePlayerPosition(Character* player, int dx, int dy)
     int newX = oldX + dx;
     int newY = oldY + dy;
 
-    if (!collisionManager->isPositionValid(*this, newX, newY) ||
-        !collisionManager->canMoveTo(*this, newX, newY))
+    if (!isPositionValid(newX, newY) || !collisionManager->canMoveTo(*this, newX, newY))
     {
         return;
     }
@@ -74,17 +72,21 @@ void Level::clearPlayerPosition(int x, int y)
 void Level::loadLevel() {
     grid.clear();
 
-    grid.push_back("XXXXXXXXXXXXXXXXXXXX");
-    grid.push_back("X                  X");
-    grid.push_back("X                  X");
-    grid.push_back("X                  X");
-    grid.push_back("X                  X");
-    grid.push_back("X                  X");
-    grid.push_back("X                  X");
-    grid.push_back("X                  X");
-    grid.push_back("X                  X");
-    grid.push_back("X L              S X");
-    grid.push_back("XXXXXXXXXXXXXXXXXXXX");
+    grid.push_back("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("X                                                          X");
+    grid.push_back("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
 
     height = grid.size();
     width = grid[0].size();

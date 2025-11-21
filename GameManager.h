@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "Activator.h"
 
 class Level;
 class InputManager;
@@ -11,6 +12,10 @@ private:
     InputManager* inputManager;
     bool gameRunning;
 
+    Activator* lever1;
+    Activator* lever2;
+    Activator* button1;
+
 public:
     GameManager();
     ~GameManager();
@@ -18,11 +23,11 @@ public:
     void runGame();
     void initializeLevel();
     void processInput();
-    void render();
-    void checkGameState();
+    bool checkLeverActivation();
+    void leverActivation();
+    void checkButtonActivation();
     void stopGame();
 
 private:
-    void handleJump(Character* player);
     bool isGameRunning() const;
 };

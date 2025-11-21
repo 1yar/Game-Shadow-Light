@@ -1,28 +1,42 @@
 ﻿#pragma once
 
+class Level;
+
 class Character 
 {
-protected:
-    bool isAlive;
-    int coordX, coordY;
-    bool isGrounded;
-    char symbol;
-    bool isJumping;
+public:
+    // Типы персонажей
+    enum class Type
+    {
+        LIGHT,
+        SHADOW
+    };
+
+private:
+    Type type;          // Тип персонажа (Свет/Тень)
+    int coordX, coordY; // Координаты
+    char symbol;        // Символ для отображения
+    bool isGrounded;    // Статус (на земле/не на земле)
 
 public:
-    Character(char characterSymbol, int startX, int startY);
+    // Конструктор
+    Character(Type characterType, int startX, int startY);
 
+    // Геттеры
+    Type getType() const;
     int getX() const;
     int getY() const;
     char getSymbol() const;
-    bool getIsAlive() const;
     bool getIsGrounded() const;
-    bool getIsJumping() const;
 
+    // Сеттеры
     void setPosition(int newX, int newY);
     void setGrounded(bool grounded);
 
+    // Метод для движения
     void move(int dx, int dy);
-    bool startJump();
-    void endJump();
+
+    // Метод для прыжка
+    void jump(Level* currentLevel);
+
 };
